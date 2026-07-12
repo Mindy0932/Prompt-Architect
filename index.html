@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prompt Architect</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<!-- LEFT NAV -->
+
+<aside class="sidebar">
+
+
+<div class="brand-row">
+<h1>Prompt Architect</h1>
+</div>
+
+
+<nav>
+
+
+<div class="nav-item active" data-target="media-context-section">
+<span>01</span>
+Media Context
+</div>
+
+
+<div class="nav-item" data-target="vision-section">
+<span>02</span>
+Creative Vision
+</div>
+
+
+<div class="nav-item" data-target="direction-section">
+<span>03</span>
+Creative Direction
+</div>
+
+
+<div class="nav-item" data-target="creative-brief-section">
+<span>04</span>
+AI Direction
+</div>
+
+
+<div class="nav-item" data-target="analysis-section">
+<span>05</span>
+Media Analysis
+</div>
+
+
+</nav>
+
+
+</aside>
+
+
+
+
+
+<!-- CENTER WORKSPACE -->
+
+
+<main class="workspace">
+
+
+
+<header>
+
+<div class="workspace-title-row">
+<h2>
+Design Your Creative Vision
+</h2>
+
+<div class="language-switch" role="group" aria-label="Interface language">
+<button class="language-btn active" type="button" data-language="en">EN</button>
+<button class="language-btn" type="button" data-language="zh-Hant">繁中</button>
+</div>
+</div>
+
+
+<p>
+Turn creative intent into platform-aware visual communication.
+</p>
+
+
+</header>
+
+
+
+
+
+<!-- MEDIA CONTEXT -->
+
+<section id="media-context-section" class="card context-card">
+
+<div class="section-heading">
+<div>
+<h3>Where will this visual communicate?</h3>
+<p>Define the media format, distribution context, audience, and communication goal.</p>
+</div>
+<span id="context-status" class="status-pill">Context incomplete</span>
+</div>
+
+<div class="field-grid">
+
+<label class="field">
+<span>Media Format</span>
+<select id="media-format">
+<option value="">Select a format</option>
+<option value="Article Cover">Article Cover</option>
+<option value="Social Post">Social Post</option>
+<option value="Storyboard">Storyboard</option>
+<option value="Campaign Poster">Campaign Poster</option>
+</select>
+</label>
+
+<label class="field">
+<span>Distribution Context</span>
+<select id="media-platform">
+<option value="">Select a platform</option>
+<option value="WeChat Official Account">WeChat Official Account</option>
+<option value="Xiaohongshu">Xiaohongshu</option>
+<option value="Short-video Platform">Short-video Platform</option>
+<option value="General Digital Display">General Digital Display</option>
+</select>
+</label>
+
+<label class="field">
+<span>Target Audience</span>
+<input id="target-audience" type="text" placeholder="e.g. urban Gen Z culture enthusiasts">
+</label>
+
+<label class="field">
+<span>Communication Goal</span>
+<select id="communication-goal">
+<option value="">Select a goal</option>
+<option value="Build Awareness">Build Awareness</option>
+<option value="Drive Engagement">Drive Engagement</option>
+<option value="Explain Information">Explain Information</option>
+<option value="Evoke Emotion">Evoke Emotion</option>
+<option value="Encourage Action">Encourage Action</option>
+</select>
+</label>
+
+</div>
+
+<div id="context-summary" class="context-summary">
+Choose a format and platform to receive media-specific creative guidance.
+</div>
+
+</section>
+
+
+<!-- CREATIVE VISION -->
+
+
+<section id="vision-section" class="card">
+
+
+<h3>
+Creative Vision
+</h3>
+
+
+<p>
+Describe the subject, the feeling you want to create, and why it matters to this audience.
+</p>
+
+<div id="vision-examples" class="vision-examples" aria-live="polite"></div>
+
+
+<textarea 
+id="creative-vision"
+placeholder="Describe your creative idea, story, product, or visual concept..."
+></textarea>
+
+
+</section>
+
+
+
+
+
+<!-- GOAL -->
+
+
+<section id="goal-section" class="card">
+
+
+<h3>
+What is the communication purpose?
+</h3>
+
+
+<div class="options">
+
+
+<button class="goal-btn" data-goal="Editorial Story">
+Editorial Story
+</button>
+
+
+<button class="goal-btn" data-goal="Brand or Campaign Narrative">
+Brand or Campaign Narrative
+</button>
+
+
+<button class="goal-btn" data-goal="Social Engagement">
+Social Engagement
+</button>
+
+
+<button class="goal-btn" data-goal="Informational Explainer">
+Informational Explainer
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<!-- VISUAL DIRECTION -->
+
+
+<section id="direction-section" class="card hidden">
+
+
+<h3>
+Define the Creative Direction
+</h3>
+
+
+<p id="selected-goal"></p>
+
+
+
+
+<h4>
+Primary Subject
+</h4>
+
+
+<div class="options">
+
+
+<button class="subject-btn">
+Person or Community
+</button>
+
+
+<button class="subject-btn">
+Product or Service
+</button>
+
+
+<button class="subject-btn">
+Place or Environment
+</button>
+
+
+<button class="subject-btn">
+Issue, Data, or Idea
+</button>
+
+
+</div>
+
+
+
+
+
+<h4>
+Production Constraints
+</h4>
+
+
+<div class="options">
+
+
+<button class="constraint-btn">
+Reserve Headline Space
+</button>
+
+
+<button class="constraint-btn">
+Text Overlay Allowed
+</button>
+
+
+<button class="constraint-btn">
+Brand-safe Composition
+</button>
+
+
+<button class="constraint-btn">
+Thumbnail-first Readability
+</button>
+
+
+<button class="constraint-btn">
+Logo Placement Area
+</button>
+
+
+<button class="constraint-btn">
+No Embedded Text
+</button>
+
+
+</div>
+
+
+
+
+
+<h4>
+Mood
+</h4>
+
+
+<div class="options">
+
+
+<button class="visual-btn" data-group="mood">
+Mysterious
+</button>
+
+
+<button class="visual-btn" data-group="mood">
+Minimal
+</button>
+
+
+<button class="visual-btn" data-group="mood">
+Emotional
+</button>
+
+
+<button class="visual-btn" data-group="mood">
+Futuristic
+</button>
+
+
+</div>
+
+
+
+
+
+<h4>
+Visual Style
+</h4>
+
+
+<div class="options">
+
+
+<button class="visual-btn" data-group="style">
+Cinematic
+</button>
+
+
+<button class="visual-btn" data-group="style">
+Anime
+</button>
+
+
+<button class="visual-btn" data-group="style">
+Realistic
+</button>
+
+
+<button class="visual-btn" data-group="style">
+Surreal
+</button>
+
+
+</div>
+
+<h4>
+Lighting
+</h4>
+
+
+<div class="options">
+
+
+<button class="visual-btn" data-group="lighting">
+Soft Light
+</button>
+
+
+<button class="visual-btn" data-group="lighting">
+Golden Hour
+</button>
+
+
+<button class="visual-btn" data-group="lighting">
+Neon Light
+</button>
+
+
+<button class="visual-btn" data-group="lighting">
+High Contrast
+</button>
+
+
+</div>
+
+
+
+
+
+<h4>
+Camera Language
+</h4>
+
+
+<div class="options">
+
+
+<button class="visual-btn" data-group="camera">
+Close-up
+</button>
+
+
+<button class="visual-btn" data-group="camera">
+Wide Shot
+</button>
+
+
+<button class="visual-btn" data-group="camera">
+85mm Lens
+</button>
+
+
+<button class="visual-btn" data-group="camera">
+Drone View
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- PROMPT STRATEGY -->
+
+
+<section id="strategy-section" class="card hidden">
+
+
+<h3>
+Choose a Prompt Strategy
+</h3>
+
+
+<p>
+Different creative strategies influence how AI interprets your vision.
+</p>
+
+
+<div class="options">
+
+
+<button class="strategy-btn selected" data-strategy="Balanced">
+<strong>Balanced</strong>
+<span>Balance creative exploration with clarity, coherence, and practical production choices.</span>
+</button>
+
+
+<button class="strategy-btn" data-strategy="Cinematic">
+<strong>Cinematic</strong>
+<span>Prioritize atmosphere, camera language, environmental storytelling, and emotional pacing.</span>
+</button>
+
+
+<button class="strategy-btn" data-strategy="Concept Art">
+<strong>Concept Art</strong>
+<span>Prioritize world-building, symbolic visuals, imaginative exploration, and visual experimentation.</span>
+</button>
+
+
+<button class="strategy-btn" data-strategy="Commercial">
+<strong>Commercial</strong>
+<span>Prioritize information hierarchy, brand recognition, audience response, and action.</span>
+</button>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- AI CREATIVE BRIEF -->
+
+
+<section id="creative-brief-section" class="card hidden">
+
+
+<h3>
+AI Creative Brief
+</h3>
+
+
+<div id="brief-content">
+
+<div class="brief-placeholder">
+Complete your direction and generate a prompt to receive the AI-produced media brief.
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- PROMPT STUDIO -->
+
+
+<section id="prompt-section" class="card hidden">
+
+
+<h3>
+AI Prompt Studio
+</h3>
+
+
+<div class="generate-area">
+
+
+<button id="generate-btn">
+
+Generate AI Prompt
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div id="prompt-content">
+
+
+<p>
+
+Your generated prompt will appear here.
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- AI ANALYSIS -->
+
+
+<section id="analysis-section" class="card hidden">
+
+
+<h3>Media Analysis</h3>
+
+<p class="analysis-disclaimer">
+AI assessment based on the selected media context. Scores are directional, not objective measurements.
+</p>
+
+
+<div id="analysis-content">
+
+
+<p>
+
+Generate a prompt to receive AI evaluation.
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- EXPORT -->
+
+
+<section id="export-section" class="card hidden">
+
+
+<h3>
+Export
+</h3>
+
+<p class="export-description">
+Copy the production prompt or export the complete project record for documentation.
+</p>
+
+<div class="export-actions">
+<button id="copy-btn">
+
+Copy Prompt
+
+</button>
+
+<button id="json-btn">
+
+Export JSON
+
+</button>
+</div>
+
+
+</section>
+
+
+</main>
+
+<!-- RIGHT ASSISTANT -->
+
+
+<aside class="assistant">
+
+
+<h3>
+Creative Assistant
+</h3>
+
+
+<div class="assistant-status">
+
+<span></span>
+
+AI Creative Guide
+
+</div>
+
+
+
+<div class="assistant-box">
+
+<p id="assistant-text">
+
+Your AI creative partner will guide your decisions here.
+
+</p>
+
+</div>
+
+
+
+
+
+<!-- BLUEPRINT -->
+
+
+<div id="blueprint-section">
+
+
+<h3 id="blueprint-title">
+
+Creative Blueprint
+
+</h3>
+
+
+<div id="blueprint-content">
+
+
+<div class="blueprint-item">
+
+<strong>
+Creative Vision
+</strong>
+
+<p id="blueprint-vision">
+
+Describe your creative intention to begin building your blueprint.
+
+</p>
+
+</div>
+
+
+<div class="blueprint-item">
+
+<strong>
+Creative Identity
+</strong>
+
+<p>
+
+Select a creative goal and visual subject.
+
+</p>
+
+</div>
+
+
+<div class="blueprint-item">
+
+<strong>
+Visual Language
+</strong>
+
+<p>
+
+Define style, lighting, and atmosphere.
+
+</p>
+
+</div>
+
+
+<div class="blueprint-item">
+
+<strong>
+Emotional Direction
+</strong>
+
+<p>
+
+Choose mood to establish emotional tone.
+
+</p>
+
+</div>
+
+
+<div class="blueprint-item">
+
+<strong>
+Production Approach
+</strong>
+
+<p>
+
+Select strategy, camera language, and creative constraints.
+
+</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- HISTORY -->
+
+
+<div id="history-section">
+
+
+<h3>
+
+Prompt History
+
+</h3>
+
+
+<div id="history-list">
+
+
+<p>
+
+No previous prompts.
+
+</p>
+
+
+</div>
+
+
+</div>
+
+
+</aside>
+
+
+</div>
+
+<!-- HISTORY PREVIEW DIALOG -->
+
+<div id="history-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+<div class="history-modal-panel">
+<div class="modal-header">
+<div>
+<span class="eyebrow">Saved iteration</span>
+<h3 id="history-modal-title">Prompt History</h3>
+</div>
+<button id="history-modal-close" class="icon-button" type="button" aria-label="Close history preview">×</button>
+</div>
+
+<div id="history-modal-content" class="history-modal-content"></div>
+
+<div class="modal-actions">
+<button id="history-modal-cancel" type="button">Close</button>
+<button id="history-modal-restore" type="button">Restore This Version</button>
+</div>
+</div>
+</div>
+
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
